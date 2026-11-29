@@ -1,28 +1,56 @@
-# Evidencias de Ejecución — Prácticas 6, 7 y 8
+# Evidencias de Ejecución en RelaX — Prácticas 6, 7 y 8
 
-En esta carpeta se almacenan las capturas visuales de los árboles de ejecución y tablas de resultados de **RelaX** correspondientes a:
+**Equipo:** Omar Flores Olivares y Brenda Roa Venegas · Grupo 3BV1 (IIA - ESCOM)
 
-1. **Consultas del equipo (`algebra.md` — Ejercicio 2.2):**
-   - [`relax-q01.svg`](./relax-q01.svg) — Consulta 1: Selección y proyección sobre `producto` (`costounitariousd > 1850`).
-   - [`relax-q02.svg`](./relax-q02.svg) — Consulta 2: Selección y proyección sobre `modelo_producto` (`HYPRENE` o `HYVOLT`).
-   - [`relax-q03.svg`](./relax-q03.svg) — Consulta 3: Composición de selección y proyección sobre `cliente` (`NACIONAL` y `numerocliente <= 1004`).
-   - [`relax-q04.svg`](./relax-q04.svg) — Consulta 4: Unión ($\cup$) entre modelos `'HYVOLT II'` y `'HYPRENE BO150'`.
-   - [`relax-q05.svg`](./relax-q05.svg) — Consulta 5: Intersección ($\cap$) entre clientes nacionales y sucursales `'S02'`.
-   - [`relax-q06.svg`](./relax-q06.svg) — Consulta 6: Diferencia ($-$) de clientes sin pedidos en los primeros 4 folios.
-   - [`relax-q07.svg`](./relax-q07.svg) — Consulta 7: Producto cartesiano ($\times$) entre 2 modelos y 2 productos.
-   - [`relax-q08.svg`](./relax-q08.svg) — Consulta 8: Reunión natural ($\bowtie$) entre `producto` y `modelo_producto`.
-   - [`relax-q09.svg`](./relax-q09.svg) — Consulta 9: Reunión theta ($\bowtie_\theta$) entre `pedido` y `envio` con `costoflete > 3000`.
-   - [`relax-q10.svg`](./relax-q10.svg) — Consulta 10: Reunión externa izquierda ($\) entre `pedido` y `envio` conservando el pedido cancelado `100003`.
-   - [`relax-q11.svg`](./relax-q11.svg) — Consulta 11: Agrupación y agregación ($\gamma$) de modelos por `tipoproducto`.
-   - [`relax-q12.svg`](./relax-q12.svg) — Consulta 12: Agrupación y agregación ($\gamma$) de costo promedio, precio mínimo y máximo por modelo.
-   - [`relax-q13.svg`](./relax-q13.svg) — Consulta 13: División ($\div$) de pedidos que incluyen todos los productos de `'Tráileres Monterrey'`.
+En esta carpeta se encuentran las **19 capturas reales tomadas en RelaX** (cargando [`practica6-8/relax/grupo.txt`](../relax/grupo.txt) en el *Editor de Grupo*), mostrando para cada consulta la expresión en álgebra relacional, su árbol de ejecución y la tabla de resultados:
 
-2. **Consultas individuales de Omar Flores Olivares (`integrantes/omar.md`):**
-   - [`relax-omar-q1.svg`](./relax-omar-q1.svg) — División ($\div$): clientes que compraron todas las presentaciones de `'HYPRENE BO150'`.
-   - [`relax-omar-q2.svg`](./relax-omar-q2.svg) — Reunión externa izquierda ($\) entre `transportista` y `envio`.
-   - [`relax-omar-q3.svg`](./relax-omar-q3.svg) — Reunión natural y agrupación ($\gamma$) por línea comercial.
+## 1. Consultas del equipo (`algebra.md` — Ejercicio 2.2)
 
-3. **Consultas individuales de Brenda Roa Venegas (`integrantes/bren.md`):**
-   - [`relax-bren-q1.svg`](./relax-bren-q1.svg) — División ($\div$): pedidos que compraron todos los productos de `'Tres Guerras Logística'`.
-   - [`relax-bren-q2.svg`](./relax-bren-q2.svg) — Reunión externa izquierda ($\) entre `cliente` y `pedido`.
-   - [`relax-bren-q3.svg`](./relax-bren-q3.svg) — Reunión natural de `sucursal`, `ciudad_ubicacion` y `estado_ubicacion`.
+1. **Selección y proyección 1 (`01-seleccion.png`):**  
+   ![01-seleccion](./01-seleccion.png)
+2. **Selección y proyección 2 (`02-proyeccion.png`):**  
+   ![02-proyeccion](./02-proyeccion.png)
+3. **Composición de selección y proyección 3 (`03-composicion-seleccion-proyeccion.png`):**  
+   ![03-composicion-seleccion-proyeccion](./03-composicion-seleccion-proyeccion.png)
+4. **Unión $\cup$ (`04-union.png`):**  
+   ![04-union](./04-union.png)
+5. **Intersección $\cap$ (`05-interseccion.png`):**  
+   ![05-interseccion](./05-interseccion.png)
+6. **Diferencia $-$ (`06-diferencia.png`):**  
+   ![06-diferencia](./06-diferencia.png)
+7. **Producto cartesiano $\times$ (`07-producto-cartesiano.png`):**  
+   ![07-producto-cartesiano](./07-producto-cartesiano.png)
+8. **Reunión natural $\bowtie$ (`08-reunion-natural.png`):**  
+   ![08-reunion-natural](./08-reunion-natural.png)
+9. **Reunión theta $\bowtie_\theta$ (`09-reunion-theta.png`):**  
+   ![09-reunion-theta](./09-reunion-theta.png)
+10. **Reunión externa izquierda ⟕ (`10-reunion-externa.png`):**  
+    ![10-reunion-externa](./10-reunion-externa.png)
+11. **Agregación y agrupación $\gamma$ 1 (`11-agregacion-modelos.png`):**  
+    ![11-agregacion-modelos](./11-agregacion-modelos.png)
+12. **Agregación y agrupación $\gamma$ 2 (`12-agregacion-precios.png`):**  
+    ![12-agregacion-precios](./12-agregacion-precios.png)
+13. **División $\div$ (`13-division.png`):**  
+    ![13-division](./13-division.png)
+
+---
+
+## 2. Consultas individuales de Omar Flores Olivares (`integrantes/omar.md`)
+
+1. **División $\div$ (`relax-omar-1.png`):**  
+   ![relax-omar-1](./relax-omar-1.png)
+2. **Reunión externa izquierda ⟕ (`relax-omar-2.png`):**  
+   ![relax-omar-2](./relax-omar-2.png)
+3. **Reunión natural y agrupación $\gamma$ (`relax-omar-3.png`):**  
+   ![relax-omar-3](./relax-omar-3.png)
+
+---
+
+## 3. Consultas individuales de Brenda Roa Venegas (`integrantes/bren.md`)
+
+1. **División $\div$ (`relax-bren-1.png`):**  
+   ![relax-bren-1](./relax-bren-1.png)
+2. **Reunión externa izquierda ⟕ (`relax-bren-2.png`):**  
+   ![relax-bren-2](./relax-bren-2.png)
+3. **Reunión natural de ubicación normalizada (`relax-bren-3.png`):**  
+   ![relax-bren-3](./relax-bren-3.png)

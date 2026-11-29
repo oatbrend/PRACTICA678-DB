@@ -1,5 +1,4 @@
-group: Proyecto Propio ERGON (Esquema Normalizado 3FN/BCNF)
-description: Muestra de 10 a 30 filas por tabla con integridad referencial completa.
+group: Proyecto Propio ERGON (Normalizado)
 
 modelo_producto = {
   modeloproducto:string, tipoproducto:string
@@ -122,41 +121,41 @@ sucursal = {
 }
 
 transportista = {
-  clavetransportista:string, nombreempresa:string, telefonoatencion:string, email:string, esnacional:boolean, esinternacional:boolean, rfc:string, codigoaduanal:string, agenciaaduanal:string
-  'TR001', 'Logística Unidos S.A. de C.V.', '+52 662 7508 3314', 'atencion@logisticaunidos.com.mx', true, false, 'HBJ071219B3U', null, null
-  'TR002', 'Express Peninsular S.A. de C.V.', null, 'atencion@expresspeninsular.com.mx', true, false, 'JWB150407MUW', null, null
-  'TR003', 'Distribución Rápidos S.A. de C.V.', '+52 662 4309 9734', 'atencion@distribucionrapidos.com.mx', true, false, 'UDJ000402UR0', null, null
-  'TR004', 'Logística Peninsular S.A. de C.V.', null, 'atencion@logisticapeninsular.com.mx', true, false, 'FHJ130703HMR', null, null
-  'TR005', 'Logística del Pacífico S.A. de C.V.', '+52 442 7103 9591', 'atencion@logisticadelpacifico.com.mx', true, true, 'HJF921017ORI', 'VER-8581', 'Grupo Aduanero del Norte'
-  'TR006', 'Distribución Rutas Azules S.A. de C.V.', '+52 55 1114 5661', 'atencion@distribucionrutasazules.com.mx', true, false, 'SCF010726SMP', null, null
-  'TR007', 'Logística Global S.A. de C.V.', '+52 33 1550 8563', 'atencion@logisticaglobal.com.mx', true, false, 'BFC0901169XU', null, null
-  'TR012', 'Transportes del Pacífico S.A. de C.V.', '+52 662 5337 9164', 'atencion@transportesdelpacifico.com.mx', true, false, 'QFM901127QPK', null, null
-  'TR013', 'Distribución del Pacífico S.A. de C.V.', '+52 656 2001 6174', 'atencion@distribuciondelpacifico.com.mx', true, false, 'WGW110812CI5', null, null
-  'TR015', 'Fletes Rápidos S.A. de C.V.', '+52 664 4766 5844', 'atencion@fletesrapidos.com.mx', true, false, 'HNO010218FOX', null, null
-  'TR016', 'Carga Rápidos S.A. de C.V.', '+52 55 6623 3904', 'atencion@cargarapidos.com.mx', true, false, 'GMM140727DN0', null, null
-  'TR021', 'Carga del Bajío S.A. de C.V.', '+52 222 6116 7728', 'atencion@cargadelbajio.com.mx', true, false, 'WEQ1208189QU', null, null
-  'TR025', 'Carga Panamericana Intl.', '+52 844 3470 8836', 'atencion@cargapanamericana.com.mx', false, true, null, 'GUA-5210', 'Soluciones Aduanales Altamira'
-  'TR027', 'Cargo Rutas Azules S.A. de C.V.', '+52 477 6300 7115', 'atencion@cargorutasazules.com.mx', true, false, 'VFU0405274YV', null, null
-  'TR030', 'Distribución Peninsular S.A. de C.V.', '+52 664 4153 5420', 'atencion@distribucionpeninsular.com.mx', true, false, 'HHQ990522A8Z', null, null
+  clavetransportista:string, nombreempresa:string, telefonoatencion:string, email:string, esnacional:string, esinternacional:string, rfc:string, codigoaduanal:string, agenciaaduanal:string
+  'TR001', 'Logística Unidos S.A. de C.V.', '+52 662 7508 3314', 'atencion@logisticaunidos.com.mx', 'true', 'false', 'HBJ071219B3U', null, null
+  'TR002', 'Express Peninsular S.A. de C.V.', null, 'atencion@expresspeninsular.com.mx', 'true', 'false', 'JWB150407MUW', null, null
+  'TR003', 'Distribución Rápidos S.A. de C.V.', '+52 662 4309 9734', 'atencion@distribucionrapidos.com.mx', 'true', 'false', 'UDJ000402UR0', null, null
+  'TR004', 'Logística Peninsular S.A. de C.V.', null, 'atencion@logisticapeninsular.com.mx', 'true', 'false', 'FHJ130703HMR', null, null
+  'TR005', 'Logística del Pacífico S.A. de C.V.', '+52 442 7103 9591', 'atencion@logisticadelpacifico.com.mx', 'true', 'true', 'HJF921017ORI', 'VER-8581', 'Grupo Aduanero del Norte'
+  'TR006', 'Distribución Rutas Azules S.A. de C.V.', '+52 55 1114 5661', 'atencion@distribucionrutasazules.com.mx', 'true', 'false', 'SCF010726SMP', null, null
+  'TR007', 'Logística Global S.A. de C.V.', '+52 33 1550 8563', 'atencion@logisticaglobal.com.mx', 'true', 'false', 'BFC0901169XU', null, null
+  'TR012', 'Transportes del Pacífico S.A. de C.V.', '+52 662 5337 9164', 'atencion@transportesdelpacifico.com.mx', 'true', 'false', 'QFM901127QPK', null, null
+  'TR013', 'Distribución del Pacífico S.A. de C.V.', '+52 656 2001 6174', 'atencion@distribuciondelpacifico.com.mx', 'true', 'false', 'WGW110812CI5', null, null
+  'TR015', 'Fletes Rápidos S.A. de C.V.', '+52 664 4766 5844', 'atencion@fletesrapidos.com.mx', 'true', 'false', 'HNO010218FOX', null, null
+  'TR016', 'Carga Rápidos S.A. de C.V.', '+52 55 6623 3904', 'atencion@cargarapidos.com.mx', 'true', 'false', 'GMM140727DN0', null, null
+  'TR021', 'Carga del Bajío S.A. de C.V.', '+52 222 6116 7728', 'atencion@cargadelbajio.com.mx', 'true', 'false', 'WEQ1208189QU', null, null
+  'TR025', 'Carga Panamericana Intl.', '+52 844 3470 8836', 'atencion@cargapanamericana.com.mx', 'false', 'true', null, 'GUA-5210', 'Soluciones Aduanales Altamira'
+  'TR027', 'Cargo Rutas Azules S.A. de C.V.', '+52 477 6300 7115', 'atencion@cargorutasazules.com.mx', 'true', 'false', 'VFU0405274YV', null, null
+  'TR030', 'Distribución Peninsular S.A. de C.V.', '+52 664 4153 5420', 'atencion@distribucionpeninsular.com.mx', 'true', 'false', 'HHQ990522A8Z', null, null
 }
 
 pedido = {
-  folio:number, numerocliente:number, estatus:string, dia:number, mes:number, anio:number, activo:boolean
-  100001, 1026, 'ENTREGADO', 2, 1, 2025, true
-  100002, 1052, 'ENTREGADO', 3, 1, 2025, true
-  100003, 1052, 'CANCELADO', 6, 1, 2025, false
-  100004, 1008, 'ENTREGADO', 6, 1, 2025, true
-  100010, 1071, 'ENTREGADO', 17, 1, 2025, true
-  100016, 1052, 'ENTREGADO', 28, 1, 2025, true
-  100023, 1031, 'CANCELADO', 6, 2, 2025, false
-  100031, 1004, 'ENTREGADO', 20, 2, 2025, true
-  100036, 1052, 'ENTREGADO', 24, 2, 2025, true
-  100042, 1052, 'ENTREGADO', 6, 3, 2025, true
-  100044, 1052, 'ENTREGADO', 10, 3, 2025, true
-  100059, 1019, 'ENTREGADO', 31, 3, 2025, true
-  100136, 1037, 'ENTREGADO', 14, 7, 2025, true
-  100245, 1049, 'ENTREGADO', 28, 11, 2025, true
-  100281, 1037, 'CANCELADO', 4, 2, 2026, false
+  folio:number, numerocliente:number, estatus:string, dia:number, mes:number, anio:number, activo:string
+  100001, 1026, 'ENTREGADO', 2, 1, 2025, 'true'
+  100002, 1052, 'ENTREGADO', 3, 1, 2025, 'true'
+  100003, 1052, 'CANCELADO', 6, 1, 2025, 'false'
+  100004, 1008, 'ENTREGADO', 6, 1, 2025, 'true'
+  100010, 1071, 'ENTREGADO', 17, 1, 2025, 'true'
+  100016, 1052, 'ENTREGADO', 28, 1, 2025, 'true'
+  100023, 1031, 'CANCELADO', 6, 2, 2025, 'false'
+  100031, 1004, 'ENTREGADO', 20, 2, 2025, 'true'
+  100036, 1052, 'ENTREGADO', 24, 2, 2025, 'true'
+  100042, 1052, 'ENTREGADO', 6, 3, 2025, 'true'
+  100044, 1052, 'ENTREGADO', 10, 3, 2025, 'true'
+  100059, 1019, 'ENTREGADO', 31, 3, 2025, 'true'
+  100136, 1037, 'ENTREGADO', 14, 7, 2025, 'true'
+  100245, 1049, 'ENTREGADO', 28, 11, 2025, 'true'
+  100281, 1037, 'CANCELADO', 4, 2, 2026, 'false'
 }
 
 detalle = {
