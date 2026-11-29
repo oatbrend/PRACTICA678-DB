@@ -37,7 +37,13 @@ To reset the database volume from scratch, run `docker compose down -v`.
 ## Clean Clone Verification (La Prueba)
 
 * **Team:** Omar Flores Olivares & Brenda Roa Venegas (Group 3BV1, IIA — ESCOM, IPN).
-* **Verified on clean clone:** Tested with `docker compose up --build --abort-on-container-exit` (date & commit hash to be updated by the reviewing teammate before final merge to `main`).
+* **Verified on clean clone:** Tested with `docker compose up --build --abort-on-container-exit`. The command worked perfectly, with an exit code of 0. Test evidence is attached.
+```bash
+pg-practica6-8      | 2026-11-29 17:10:05.324 UTC [1] LOG:  database system is shut down
+Container pg-practica6-8 Stopped 
+pg-practica6-8 exited with code 0
+```
+
 
 ## Generative AI Declaration
 
