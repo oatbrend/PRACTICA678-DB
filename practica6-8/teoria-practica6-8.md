@@ -1,87 +1,80 @@
-# Guía Rápida de Teoría: Prácticas 6, 7 y 8 (Explicada Fácil)
+# Guía de Estudio del Equipo: Prácticas 6, 7 y 8 (Explicada desde Cero)
 
-Esta guía resume de forma corta y clara todos los conceptos que pregunta el profesor en la entrega de las Prácticas 6, 7 y 8.
+Esta guía resume de forma clara y sin tecnicismos rebuscados todos los temas de la práctica para que cualquiera de los dos pueda explicarla y modificar consultas en clase.
 
 ---
 
 ## 1. Las 4 Pautas Informales de Diseño (Ejercicio 1.1)
 
-Antes de aplicar fórmulas, revisamos si cada tabla tiene sentido con 4 reglas prácticas:
-1. **Semántica clara:** Que cada tabla hable de **una sola cosa**. Si en la misma fila mezclas datos del producto con datos de la línea comercial, o mezclas la dirección de una sucursal con el catálogo de estados y países, la semántica no es clara.
-2. **Sin anomalías (de inserción, borrado y actualización):** Cuando un dato se repite muchas veces (redundancia), ocurren 3 problemas:
-   * *Actualización:* Si cambias el dato, tienes que editar muchas filas; si olvidas una, la base se contradice.
-   * *Inserción:* No puedes registrar un dato nuevo (ej. una ciudad o un modelo) si todavía no existe una sucursal o un producto donde meterlo.
-   * *Borrado:* Si borras la última fila que tenía ese dato, pierdes información del catálogo por accidente.
-3. **Pocos valores `NULL`:** Evitar tablas donde muchas celdas queden vacías por diseño (pasa mucho cuando juntas subtipos como cliente nacional y cliente de exportación en una sola tabla).
-4. **Sin tuplas espurias (filas falsas):** Si partes una tabla en dos, al volver a unirlas con `JOIN` deben salir exactamente las filas originales. Para no inventar filas falsas, la columna que une a las dos tablas **debe ser clave primaria o única** en al menos una de ellas.
+Antes de usar fórmulas, revisamos si una tabla está bien diseñada haciéndonos 4 preguntas sencillas (empezando por describir **«cada fila es…»**):
+1. **Semántica clara (no revolver temas):** Cada tabla debe guardar datos de **una sola entidad o relación**. Si en la tabla `producto` guardas datos de la presentación (`costoUnitarioUSD`) y además guardas a qué línea pertenece cada modelo (`modeloProducto -> tipoProducto`), estás mezclando dos hechos distintos.
+2. **Sin anomalías (evitar datos repetidos):** Cuando un dato se repite en muchas filas, aparecen tres problemas prácticos:
+   * *Anomalía de actualización:* Si quieres corregir el estado al que pertenece una ciudad en `sucursal`, tienes que buscar y editar todas las sucursales de esa ciudad; si se te olvida una, la base se contradice.
+   * *Anomalía de inserción:* No puedes registrar en el sistema un nuevo modelo comercial y su línea si todavía no tienes un producto concreto con clave y precio donde guardarlo.
+   * *Anomalía de borrado:* Si borras las 4 presentaciones del modelo `'HYVOLT II'`, borras sin querer el dato de que `'HYVOLT II'` pertenece a la línea `'HYVOLT'`.
+3. **Pocos valores `NULL`:** Evitar diseños donde muchas celdas queden vacías por obligación. En nuestra base pasa en `cliente`, `transportista` y `producto` porque en la Práctica 3 metimos los subtipos (nacional/exportación, o los 3 tipos de aceite) en una sola tabla, dejando en `NULL` las columnas de los subtipos que no aplican en cada fila.
+4. **Sin tuplas espurias (filas falsas):** Si partes una tabla en dos, al volver a juntarlas con `JOIN` deben salir exactamente las filas originales. Para que no salgan filas falsas, la columna por la que haces el `JOIN` **tiene que ser llave primaria (o única)** en al menos una de las dos tablas.
 
 ---
 
-## 2. Dependencias Funcionales ($X \to Y$) y Cierre ($X^+$) (Ejercicio 1.2)
+## 2. Dependencias Funcionales ($X \to Y$), Cierres ($X^+$) y Claves (Ejercicio 1.2)
 
-* **¿Qué es $X \to Y$?** Significa: *«Si conozco el valor de $X$, automáticamente sé qué valor tiene $Y$»* (para cada valor de $X$ solo puede haber un valor de $Y$).
-  * *Importante:* Las dependencias salen de las **reglas del negocio**, nunca de ver poquitas filas de ejemplo.
-* **¿Qué es el cierre $X^+$?** Es la lista de todas las columnas que puedes descubrir si empiezas conociendo $X$ y sigues las flechas de tus dependencias funcionales como dominós.
-* **Conceptos clave:**
-  * **Superclave:** Cualquier grupo de columnas cuyo cierre da **todas las columnas de la tabla**.
-  * **Clave candidata:** Una superclave **mínima** (sin columnas de más).
-  * **Atributo primo:** Columna que forma parte de alguna clave candidata. **No primo:** Columna que no es parte de ninguna clave candidata.
-* **Truco para hallar claves candidatas:** Busca las columnas que **nunca aparecen al lado derecho** de ninguna flecha. Esas columnas tienen que estar a fuerza en toda clave candidata. Calcula su cierre; si da toda la tabla, ya encontraste la clave candidata.
-
----
-
-## 3. Conjunto Mínimo (Cubrimiento Mínimo) en 3 Pasos (Ejercicio 1.2.3)
-
-Sirve para limpiar un conjunto de dependencias $F$ quitando lo repetido sin perder reglas:
-1. **Paso 1 (Lados derechos simples):** Si una flecha tiene varias columnas a la derecha ($X \to A, B$), sepárala en flechas de una sola columna a la derecha ($X \to A$ y $X \to B$).
-2. **Paso 2 (Sin atributos sobrantes a la izquierda):** Si una flecha tiene dos o más columnas a la izquierda ($A, B \to C$), prueba si sobra $B$ calculando $\{A\}^+$. Si en $\{A\}^+$ ya sale $B$ (o sale $C$), entonces $B$ está sobrando a la izquierda y lo borras, dejando $A \to C$.
-3. **Paso 3 (Sin dependencias redundantes):** Para ver si una flecha completa $X \to Y$ sale sobrando, tápala temporalmente y calcula $X^+$ usando solo las demás flechas. Si aun sin ella llegas a $Y$, esa flecha es redundante y se borra.
-
-* **¿Cómo demostrar que el conjunto $F$ de tu equipo y el $G$ de otro equipo son equivalentes?**
-  Calculas el cierre del lado izquierdo de cada regla de $G$ usando $F$ (para ver que $F$ cubre a $G$), y luego al revés: calculas el cierre de cada regla de $F$ usando $G$ (para ver que $G$ cubre a $F$).
+* **¿Qué es una dependencia funcional ($X \to Y$)?**
+  Significa: *«Si conozco el valor de $X$, automáticamente sé qué valor tiene $Y$»* (para un mismo valor de $X$ solo puede existir un valor de $Y$).
+  * *Regla de oro:* Las dependencias se sacan de las **reglas del negocio** (lo que siempre se cumple en la empresa), nunca de ver 5 filas de ejemplo.
+* **¿Qué es el cierre de atributos ($X^+$)?**
+  Es la lista de todas las columnas que puedes descubrir si empiezas conociendo $X$ y aplicas las flechas de $F$ como fichas de dominó.
+  * *Ejemplo en `producto`:* Si empiezas con $\{claveProducto\}$, por `claveProducto -> modeloProducto` agregas `modeloProducto`, y como ya tienes `modeloProducto`, por `modeloProducto -> tipoProducto` agregas `tipoProducto`.
+* **Superclave, Clave Candidata y Atributo Primo:**
+  * **Superclave:** Cualquier grupo de columnas cuyo cierre ($X^+$) contiene **todas las columnas de la tabla**.
+  * **Clave candidata:** Una superclave **mínima** (a la que no le sobra ninguna columna; si le quitas una, su cierre ya no alcanza toda la tabla).
+  * **Atributo primo:** Cualquier columna que forme parte de alguna clave candidata. **Atributo no primo:** Columna que no pertenece a ninguna clave candidata.
+  * *Truco para encontrar rápido las claves candidatas:* Mira qué columnas **nunca aparecen a la derecha** de ninguna flecha. Como nadie las determina, esas columnas tienen que estar a fuerza en toda clave candidata. Calcula su cierre primero.
 
 ---
 
-## 4. Las Formas Normales: 1FN, 2FN, 3FN y BCNF (Ejercicio 1.3)
+## 3. Conjunto Mínimo y Equivalencia (Ejercicios 1.2.3 y 1.2.4)
+
+Reducir $F$ a un **conjunto mínimo** es limpiar las flechas repetidas en **3 pasos en orden**:
+1. **Paso 1 (Lados derechos simples):** Separar toda flecha que tenga varias columnas a la derecha ($X \to A, B$) en flechas de una sola columna a la derecha ($X \to A$ y $X \to B$).
+2. **Paso 2 (Quitar columnas sobrantes a la izquierda):** Solo en flechas con 2 o más columnas a la izquierda ($A, B \to C$). Para saber si $B$ sobra, calculas $\{A\}^+$. Si en $\{A\}^+$ ya sale $C$ (o sale $B$), entonces $B$ está de más y dejas solo $A \to C$. *(En `sucursal`, en `numeroCliente, claveSucursal -> pais` sobra `claveSucursal` porque `{numeroCliente}+` ya incluye `pais`).*
+3. **Paso 3 (Quitar flechas redundantes):** Para saber si una flecha completa $X \to Y$ sale sobrando, la tapas temporalmente y calculas $X^+$ con las demás flechas. Si aun sin usarla llegas a $Y$, es redundante y la borras. *(En `producto`, `claveProducto -> tipoProducto` se borra porque pasas por `modeloProducto`).*
+
+* **¿Cómo demostrar que nuestro conjunto $F$ y el $G$ de otro equipo son equivalentes ($F \equiv G$)?**
+  Demuestras con cierres que con las flechas de $F$ puedes obtener todas las de $G$ ($F$ cubre a $G$), y que con las flechas de $G$ puedes obtener todas las de $F$ ($G$ cubre a $F$).
+
+---
+
+## 4. Formas Normales: 1FN, 2FN, 3FN y BCNF (Ejercicios 1.3 y 1.4)
 
 Son niveles de limpieza acumulativos ($1\text{FN} \implies 2\text{FN} \implies 3\text{FN} \implies \text{BCNF}$):
-
-1. **1FN (Atributos atómicos):** Cada celda guarda un solo valor (no listas ni tablas adentro).
-2. **2FN (Sin dependencias parciales):** Ningún atributo no primo debe depender de **solo un pedazo** de una clave candidata compuesta.
-   * *Atajo:* Si la clave primaria de la tabla es de **1 sola columna**, ¡es imposible partirla en pedazos!, así que **automáticamente está en 2FN**.
-3. **3FN (Sin dependencias transitivas):** Ningún atributo no primo debe depender de otra columna que no sea clave ($\text{Clave} \to Y \to Z$).
-   * *Cómo se corrige:* Sacas $Y$ y $Z$ a una tabla nueva donde $Y$ sea la clave primaria ($T_{\text{nueva}}(\underline{Y}, Z)$), y en la tabla original borras $Z$ y dejas $Y$ como llave foránea.
-4. **BCNF (Boyce-Codd):** En **toda** flecha $X \to A$, el lado izquierdo $X$ debe ser superclave.
-   * *¿Cuándo chocan 3FN y BCNF?* Cuando un atributo no clave determina a un pedazo de una clave compuesta (por ejemplo, `(ciudad, calle) -> CP` y `CP -> ciudad`). Ahí está en 3FN pero no en BCNF; si la partes para BCNF, pierdes la flecha `(ciudad, calle) -> CP`.
-
-### Dos pruebas obligatorias al partir una tabla $R$ en $R_1$ y $R_2$:
-* **Reunión sin pérdida (prueba de atributos comunes):** Mira qué columna quedó en común ($R_1 \cap R_2$). Si esa columna común es la **clave primaria (superclave) de $R_1$ o de $R_2$**, la unión no inventa filas falsas.
-* **Preservación de dependencias:** Que todas las flechas originales hayan quedado dentro de $R_1$ o dentro de $R_2$, sin que ninguna regla se haya roto.
-
----
-
-## 5. Desnormalización en el Data Warehouse (Ejercicio 1.4)
-
-* En una base de ventas del día a día (**OLTP**, como ERGON) normalizamos hasta **3FN / BCNF** para no tener errores al insertar o actualizar.
-* En un almacén de reportes (**Data Warehouse / OLAP**, como el proyecto asignado de obras públicas), las **tablas de dimensión** se dejan **en 2FN a propósito** (con dependencias transitivas como `colonia -> barrio -> comunidad` o `fecha -> mes -> trimestre -> anio`) para que los reportes analíticos sean muy rápidos y solo hagan un `JOIN` en vez de muchos.
+1. **1FN (Valores atómicos):** Cada celda guarda un solo valor indivisible (sin listas).
+2. **2FN (Sin dependencias parciales):** Ningún atributo no primo puede depender de **solo una parte** de una clave candidata compuesta.
+   * *Atajo:* Si la clave candidata de la tabla es de **1 sola columna**, ¡no se puede partir a la mitad!, así que **automáticamente está en 2FN**.
+   * *Dónde falla en nuestra base:* En `sucursal`, cuya clave es `(numeroCliente, claveSucursal)`, pero `numeroCliente -> pais` depende solo de la primera mitad.
+3. **3FN (Sin dependencias transitivas):** Ningún atributo no primo puede depender de otra columna que no sea clave (no se valen puentes $\text{Clave} \to Y \to Z$).
+   * *Dónde falla en nuestra base:* En `producto` (`claveProducto -> modeloProducto -> tipoProducto`) y en `sucursal` (`(numeroCliente, claveSucursal) -> ciudad -> estado -> pais`).
+   * *Cómo se pasa a 3FN:* Sacas la flecha puente $Y \to Z$ a una **tabla nueva** con $Y$ como clave primaria, y en la tabla original borras $Z$ y dejas $Y$ como llave foránea.
+4. **BCNF (Boyce-Codd):** En absolutamente toda dependencia $X \to A$, el lado izquierdo $X$ tiene que ser superclave.
+5. **Las dos pruebas al partir una tabla $R$ en $R_1$ y $R_2$:**
+   * **Reunión sin pérdida (prueba de atributos comunes):** Tomas la columna que quedó en ambas tablas ($R_1 \cap R_2$) y sacas su cierre. Si ese atributo común es la clave primaria (superclave) de $R_1$ o de $R_2$, la unión no pierde ni inventa filas.
+   * **Preservación de dependencias:** Que todas las flechas originales se puedan seguir revisando dentro de $R_1$ o dentro de $R_2$ sin hacer `JOIN`.
 
 ---
 
-## 6. Operadores del Álgebra Relacional y RelaX (Parte 2)
+## 5. Álgebra Relacional y RelaX (Parte 2)
 
-El álgebra relacional recibe tablas y devuelve una nueva tabla. Aquí tienes la traducción directa entre símbolo, **RelaX** y **SQL**:
-
-| Operador | Símbolo | En RelaX | En SQL | Qué hace en palabras simples |
+| Operador | Símbolo | Cómo se escribe en RelaX | Equivalente en SQL | Qué hace |
 | :--- | :---: | :--- | :--- | :--- |
-| **Selección** | $\sigma_{\text{cond}}(R)$ | `sigma cond (R)` | `WHERE cond` | Filtra **filas** que cumplen una condición. |
-| **Proyección** | $\pi_{\text{cols}}(R)$ | `pi col1, col2 (R)` | `SELECT DISTINCT col1, col2` | Elige **columnas** y elimina filas repetidas. |
-| **Renombramiento** | $\rho_{S}(R)$ | `rho S (R)` | `FROM R AS S` | Cambia el nombre de una tabla o columna. |
-| **Unión** | $R \cup S$ | `R union S` | `UNION` | Junta filas de $R$ y $S$ (requiere mismas columnas/tipos). |
-| **Intersección** | $R \cap S$ | `R intersect S` | `INTERSECT` | Filas que están al mismo tiempo en $R$ y en $S$. |
+| **Selección** | $\sigma_{\text{cond}}(R)$ | `sigma cond (R)` | `WHERE cond` | Filtra **filas** que cumplen la condición. |
+| **Proyección** | $\pi_{\text{cols}}(R)$ | `pi col1, col2 (R)` | `SELECT DISTINCT col1, col2` | Escoge **columnas** y elimina filas repetidas. |
+| **Renombramiento** | $\rho_{S}(R)$ | `rho s (R)` | `FROM R AS s` | Le pone un alias a la tabla o columnas. |
+| **Unión** | $R \cup S$ | `R union S` | `UNION` | Junta filas de $R$ y $S$ (pide mismas columnas y tipos: *compatibilidad de unión*). |
+| **Intersección** | $R \cap S$ | `R intersect S` | `INTERSECT` | Filas que aparecen al mismo tiempo en $R$ y en $S$. |
 | **Diferencia** | $R - S$ | `R - S` | `EXCEPT` | Filas que están en $R$ pero **no** están en $S$. |
-| **Prod. cartesiano** | $R \times S$ | `R cross join S` | `CROSS JOIN` | Combina todas las filas de $R$ con todas las de $S$ (casi nunca se usa solo porque mezcla filas sin relación). |
-| **Reunión natural** | $R \bowtie S$ | `R natural join S` | `NATURAL JOIN` | Une por las columnas que se llamen igual en ambas tablas. |
-| **Reunión theta** | $R \bowtie_\theta S$ | `R join cond S` | `JOIN S ON cond` | Une usando una condición escrita por ti ($=, <, >$). |
-| **Reunión ext. izq.** | $R \ S$ | `R left outer join S` | `LEFT JOIN` | Conserva todas las filas de la izquierda aunque no tengan pareja a la derecha (rellena con `NULL`). |
-| **Agrupación** | $\gamma_{G; \text{agg}}(R)$ | `gamma G; sum(x)->s (R)` | `GROUP BY G` | Agrupa filas y calcula `COUNT`, `SUM`, `AVG`, `MIN`, `MAX`. |
-| **División** | $R(A,B) \div S(B)$ | `R / S` | `GROUP BY A HAVING COUNT(DISTINCT B) = ...` | Responde preguntas con **«todos»**: devuelve los $A$ que están relacionados en $R$ con **todos** los valores de $B$ en $S$. |
+| **Prod. cartesiano** | $R \times S$ | `R cross join S` | `CROSS JOIN` | Cruza todas las filas de $R$ contra todas las de $S$. Casi nunca se usa solo porque inventa combinaciones sin relación. |
+| **Reunión natural** | $R \bowtie S$ | `R natural join S` | `NATURAL JOIN` | Une automáticamente por las columnas que se llaman igual. |
+| **Reunión theta** | $R \bowtie_\theta S$ | `R join cond S` | `JOIN S ON cond` | Une usando una condición explícita ($=, <, >$). |
+| **Reunión ext. izq.** | $R \text{ ⟕ } S$ | `R left outer join S` | `LEFT JOIN S ON ...` | Conserva todas las filas de la izquierda aunque no tengan pareja a la derecha (rellena con `NULL`). |
+| **Agrupación** | $\gamma_{G; \text{agg}}(R)$ | `gamma G; count(c)->n (R)` | `GROUP BY G` | Agrupa por $G$ y calcula `count`, `sum`, `avg`, `min`, `max`. |
+| **División** | $R(A,B) \div S(B)$ | `R / S` | `GROUP BY A HAVING COUNT(DISTINCT B) = ...` | Responde preguntas con **«todos»**: deja los valores de $A$ que están relacionados en $R$ con **todos** los valores de $B$ que hay en $S$. |
